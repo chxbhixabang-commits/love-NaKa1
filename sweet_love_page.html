@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Happy 3 Months</title>
+<style>
+    body {
+        font-family: "Noto Sans Thai", sans-serif;
+        text-align: center;
+        background: linear-gradient(135deg, #ffe6f2, #fff8ff);
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+    }
+    #question, #finalMessage { margin-top: 80px; }
+    button {
+        padding: 15px 35px;
+        margin: 20px;
+        font-size: 22px;
+        border-radius: 15px;
+        border: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    #yesBtn { background: #ff8ec7; }
+    #noBtn { background: #ccc; }
+
+    #wall { 
+        display: none;
+        width: 100%;
+        height: 100vh;
+        background: url('https://i.imgur.com/3lNQ0wG.jpeg') center/cover no-repeat;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: -1;
+        animation: fadeIn 1.5s ease;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    #finalMessage {
+        white-space: pre-line;
+        font-size: 22px;
+        margin: 40px;
+        display: none;
+        color: #fff;
+        text-shadow: 0 0 8px #000;
+        animation: fadeText 1.5s ease;
+    }
+
+    @keyframes fadeText {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    #musicBtn {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        padding: 12px 18px;
+        background: rgba(255,255,255,0.7);
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+    }
+</style>
+</head>
+<body>
+
+<audio id="bgm" src="https://docs.google.com/uc?export=download&id=1cxsGHdUJ_K6VwBEm90LkAMPxQjdVtAEY" loop></audio>
+
+<button id="musicBtn">🔊 เปิดเพลง</button>
+
+<div id="question">
+    <h1>เทอรักเค้ามั้ยยย? 🩷</h1>
+    <button id="yesBtn">รัก</button>
+    <button id="noBtn">ไม่</button>
+</div>
+
+<div id="wall"></div>
+<div id="finalMessage"></div>
+
+<script>
+let noSize = 1;
+let yesSize = 1;
+
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const question = document.getElementById("question");
+const wall = document.getElementById("wall");
+const finalMessage = document.getElementById("finalMessage");
+const bgm = document.getElementById("bgm");
+const musicBtn = document.getElementById("musicBtn");
+
+musicBtn.onclick = () => { bgm.muted = false; bgm.play(); };
+
+noBtn.onclick = () => {
+    noSize -= 0.2;
+    yesSize += 0.3;
+    noBtn.style.transform = `scale(${noSize})`;
+    yesBtn.style.transform = `scale(${yesSize})`;
+
+    if (noSize <= 0.2) {
+        noBtn.style.display = "none";
+    }
+};
+
+yesBtn.onclick = () => {
+    question.style.display = "none";
+    wall.style.display = "block";
+    finalMessage.style.display = "block";
+    finalMessage.innerHTML = "";
+    i = 0;
+    typeWriter();
+};
+
+let text = `𝗛𝗮𝗽𝗽𝘆 𝟯 𝘆𝗲𝗮𝗿 𝗮𝗻𝗻𝗶𝘃𝗲𝗿𝘀𝗮𝗿𝘆 💛
+
+สุขสันต์วันครบรอบ 3 เดือนนะคนเก่งของเค้า 🫶
+สามเดือนอาจไม่ใช่เวลานานสำหรับใครหลายๆ คน แต่สำหรับเค้า…มันคือช่วงเวลาที่มีค่ามากจนไม่รู้จะอธิบายยังไงดี
+
+เค้ารู้ว่าเราสองคนไม่ได้เป็นคู่รักที่เรียบร้อยหรือหวานตลอดเวลาเลย เราทะเลาะกันง่าย งอนกันบ่อย เข้าใจกันผิดแทบทุกวัน บางครั้งมันก็เหนื่อยทั้งคู่จนแทบไม่ไหว แต่ถึงอย่างนั้น เค้าไม่เคยคิดจะปล่อยมือเทอเลยแม้แต่ครั้งเดียว
+
+ทุกครั้งที่ทะเลาะกัน เค้ารู้เลยว่าตัวเองรักเทอมากแค่ไหน เพราะกลัวเสียเทอมากกว่าโกรธเทอเสมอ เค้าพยายามปรับ พยายามเรียนรู้ พยายามเข้าใจในสิ่งที่เทอเป็น แม้มันจะไม่ง่ายแต่เค้าก็อยากทำ เพราะเทอคือ ‘คนที่เค้าอยากรักษาไว้ที่สุด’
+
+ขอโทษที่ทำให้เทอเสียใจในหลายๆ ครั้ง ขอโทษที่บางทีเค้าคุมอารมณ์ไม่อยู่ ขอโทษที่พูดไม่ดี ขอโทษที่ทำให้เทอรู้สึกไม่สำคัญ ทั้งๆ ที่เทอคือความสำคัญที่สุดของเค้าเสมอ
+
+สามเดือนที่ผ่านมา เทอทำให้เค้ารู้สึกว่าการมีใครสักคนอยู่ข้างๆ มันดีมากแค่ไหน ทำให้เค้ายิ้มง่ายขึ้น รู้ว่าความรักไม่ต้องสมบูรณ์แบบ แค่เลือกกันทุกวันก็พอแล้ว
+
+ไม่ว่าเราจะทะเลาะกันอีกกี่ครั้ง เค้าก็จะไม่ปล่อยมือเทอแน่นอนนะ
+
+รักเหมือนเดิม…แต่มากกว่าเดิมทุกวันนะ 💛✨`;
+
+let i = 0;
+function typeWriter() {
+    if (i < text.length) {
+        finalMessage.innerHTML += text[i];
+        i++;
+        setTimeout(typeWriter, 40);
+    }
+}
+</script>
+
+</body>
+</html>
